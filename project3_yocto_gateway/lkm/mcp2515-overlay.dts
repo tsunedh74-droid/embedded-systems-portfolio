@@ -1,0 +1,58 @@
+// mcp2515-overlay.dts — RPi4 Device Tree Overlay
+// Enables MCP2515 CAN controller on SPI0 CS0, INT on GPIO25
+//
+// Add to /boot/config.txt:
+//   dtoverlay=mcp2515-overlay
+//   dtparam=oscillator=8000000,interrupt=25
+//
+// Load: sudo dtoverlay mcp2515-overlay
+
+/dts-v1/;
+/plugin/;
+
+/ {
+    compatible = "brcm,bcm2711";
+
+    fragment@0 {
+        target = <&spi0>;
+        __overlay__ {
+            #address-cells = <1>;
+            #size-cells = <0>;
+            status = "okay";
+
+            mcp2515: mcp2515@0 {
+                compatible = "microchip,mcp2515-lkm";
+                reg = <0>;                      /* SPI CS0           */
+                spi-max-frequency = <10000000>; /* 10 MHz            */
+                interrupt-parent = <&gpio>;
+                interrupts = <25 0x2>;          /* GPIO25, falling   */
+                reset-gpios = <&gpio 24 0>;     /* GPIO24, active-low*/
+                clocks = <&mcp2515_osc>;
+                status = "okay";
+            };
+        };
+    };
+
+    fragment@1 {
+        target-path = "/";
+        __overlay__ {
+            mcp2515_osc: mcp2515-osc {
+                compatible = "fixed-clock";
+                #clock-cells = <0>;
+                clock-frequency = <8000000>;    /* 8 MHz crystal     */
+            };
+        };
+    };
+
+    /* Disable SPI0's default chip-select to avoid conflicts */
+    fragment@2 {
+        target = <&spi0_cs_pins>;
+        __overlay__ { brcm,pins = <8>; };
+    };
+
+    __overrides__ {
+        oscillator  = <&mcp2515_osc>,"clock-frequency:0";
+        interrupt   = <&mcp2515>,"interrupts:0";
+        speed       = <&mcp2515>,"spi-max-frequency:0";
+    };
+};

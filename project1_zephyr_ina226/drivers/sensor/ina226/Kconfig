@@ -1,0 +1,14 @@
+# Kconfig - INA226 Current/Power Monitor
+# Copyright (c) 2024 Sumedh Thakre  SPDX-License-Identifier: Apache-2.0
+
+config INA226
+	bool "INA226 Current and Power Monitor"
+	default y
+	depends on DT_HAS_TI_INA226_ENABLED
+	select I2C
+	help
+	  Enable driver for the TI INA226 bidirectional current and
+	  power monitor over I2C.
+
+	  The driver exposes SENSOR_CHAN_VOLTAGE (bus), SENSOR_CHAN_CURRENT,
+	  and SENSOR_CHAN_POWER channels via the Zephyr sensor API.

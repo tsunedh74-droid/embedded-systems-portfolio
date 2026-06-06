@@ -1,0 +1,79 @@
+# Copyright (c) 2024 Sumedh Thakre
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  Texas Instruments INA226 Bidirectional Current/Power Monitor.
+  Communicates over I2C. Capable of measuring shunt and bus voltage
+  with configurable averaging, conversion times, and operating mode.
+
+  Example devicetree node:
+
+    &i2c0 {
+      ina226: ina226@40 {
+        compatible = "ti,ina226";
+        reg = <0x40>;
+        rshunt-micro-ohms = <10000>;   /* 10 mΩ shunt */
+        max-current-ma    = <5000>;    /* 5 A max     */
+        avg-samples       = <4>;       /* 16 averages */
+        vbus-conv-time    = <4>;       /* 1.1 ms      */
+        vsh-conv-time     = <4>;       /* 1.1 ms      */
+        operating-mode    = <7>;       /* continuous  */
+      };
+    };
+
+compatible: "ti,ina226"
+
+include: [sensor-device.yaml, i2c-device.yaml]
+
+properties:
+  rshunt-micro-ohms:
+    type: int
+    required: true
+    description: |
+      Shunt resistor value in micro-ohms (µΩ).
+      Used in calibration register computation.
+
+  max-current-ma:
+    type: int
+    required: true
+    description: |
+      Maximum expected current through shunt in milliamps (mA).
+      Determines current LSB resolution.
+
+  avg-samples:
+    type: int
+    required: false
+    default: 0
+    description: |
+      Averaging mode code (AVG bits [11:9] of Configuration register).
+      0=1, 1=4, 2=16, 3=64, 4=128, 5=256, 6=512, 7=1024 samples.
+    enum: [0, 1, 2, 3, 4, 5, 6, 7]
+
+  vbus-conv-time:
+    type: int
+    required: false
+    default: 4
+    description: |
+      Bus voltage conversion time code (VBUSCT bits [8:6]).
+      0=140µs, 1=204µs, 2=332µs, 3=588µs,
+      4=1.1ms, 5=2.116ms, 6=4.156ms, 7=8.244ms.
+    enum: [0, 1, 2, 3, 4, 5, 6, 7]
+
+  vsh-conv-time:
+    type: int
+    required: false
+    default: 4
+    description: |
+      Shunt voltage conversion time code (VSHCT bits [5:3]).
+      Same encoding as vbus-conv-time.
+    enum: [0, 1, 2, 3, 4, 5, 6, 7]
+
+  operating-mode:
+    type: int
+    required: false
+    default: 7
+    description: |
+      Operating mode (MODE bits [2:0]).
+      7 = Shunt and Bus, Continuous (default).
+      0 = Power-Down, 3 = Single-shot shunt+bus.
+    enum: [0, 1, 2, 3, 4, 5, 6, 7]
