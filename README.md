@@ -219,8 +219,7 @@ See `research_paper.md` for the full peer-review-style technical paper covering:
 ## Author
 **Sumedh Thakre** — Senior Embedded Software Engineer  
 4+ years: Linux kernel driver development, BSP bring-up, automotive infotainment  
-Target: Senior embedded/Linux roles in Europe (Germany) and India  
-EU Blue Card sponsorship required for relocation
+
 
 ---
 
