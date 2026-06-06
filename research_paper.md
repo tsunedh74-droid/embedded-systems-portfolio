@@ -1,9 +1,9 @@
 # Production-Grade Embedded Systems Portfolio: From RTOS Driver Subsystems to Cloud-Native Edge Architectures
 
 **Author:** Sumedh Thakre  
-**Affiliation:** Senior Embedded Software Engineer, L&T Technology Services  
+**Affiliation:** R&D Firmware Engineer, Ramelex Pvt Ltd.  
 **Contact:** tsunedh74@gmail.com  
-**Date:** 2024
+**Date:** 06-06-2026
 
 ---
 
